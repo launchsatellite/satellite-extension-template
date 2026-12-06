@@ -14,7 +14,7 @@ npm ci
 
 Make it yours in `satellite-extension.json`. Give it an `id` as a lowercase dotted name you own, such as `acme.issues`, a `name`, a `description` and its views. Each view is `rail` for a tab in the rail or `tab` for a tab beside your sessions.
 
-Replace `icon.png` with your own, a square PNG of 256 by 256 pixels, at most 256 KiB, filling the whole square on a ground of its own, since Satellite rounds its corners and shows one image in light and dark. It is the extension's face in Settings and on launchsatellite.com. Keep it at the top beside the manifest, where the build copies it from. The one here is Satellite's default look, which an extension wears without an icon.
+Replace `icon.png` with your own, a square PNG of 256 by 256 pixels, at most 100 KiB, filling the whole square on a ground of its own, since Satellite rounds its corners and shows one image in light and dark. It is the extension's face in Settings and on launchsatellite.com. Keep it at the top beside the manifest, where the build copies it from. The one here is Satellite's default look, which an extension wears without an icon.
 
 ## Build in a browser
 
