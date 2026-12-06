@@ -1,6 +1,5 @@
 // The rules Satellite checks satellite-extension.json against before installing, from its
-// src/shared/extensions/manifest.ts. Its plain text check reveals a few more invisible characters
-// than this one, and keeps emoji and script joiners.
+// src/shared/extensions/manifest.ts, its plain text check included.
 
 import { z } from "zod";
 
@@ -24,8 +23,22 @@ const semverPattern =
   /^(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)(?:-(?:0|[1-9]\d*|\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\.(?:0|[1-9]\d*|\d*[a-zA-Z-][0-9a-zA-Z-]*))*)?(?:\+[0-9a-zA-Z-]+(?:\.[0-9a-zA-Z-]+)*)?$/;
 const pageSegment = /^[A-Za-z0-9_][A-Za-z0-9._-]*$/;
 const controlCharacter = /\p{Cc}/u;
-const hiddenCharacter =
-  /[\p{Cc}\p{Cf}\p{Cs}\p{Zl}\p{Zp}\p{Default_Ignorable_Code_Point}]|(?! )\p{Zs}/u;
+// Satellite's own rule for shown text. Characters drawn as nothing are refused, apart from the
+// joiners emoji and some scripts are written with.
+const joinedScript =
+  "\\p{sc=Arabic}\\p{sc=Devanagari}\\p{sc=Bengali}\\p{sc=Gurmukhi}\\p{sc=Gujarati}\\p{sc=Oriya}\\p{sc=Tamil}\\p{sc=Telugu}\\p{sc=Kannada}\\p{sc=Malayalam}\\p{sc=Sinhala}";
+const emojiJoin =
+  "(?<=\\p{Extended_Pictographic}(?:\\u{fe0f}|\\p{Emoji_Modifier})?)\\u{200d}\\p{Extended_Pictographic}";
+const emojiStyle = "(?<=\\p{Extended_Pictographic})\\u{fe0f}";
+const scriptLetter = `(?=[\\p{L}\\p{M}])[${joinedScript}]`;
+const scriptJoin = `(?<=${scriptLetter})[\\u{200c}\\u{200d}]${scriptLetter}`;
+const drawnAsNothing =
+  "\\p{Cc}\\p{Cf}\\p{Cs}\\p{Zl}\\p{Zp}\\p{Zs}\\p{Default_Ignorable_Code_Point}\\u{2800}\\u{1cbb}\\u{1cbc}\\u{fffc}\\u{133fc}";
+const escapeOpening = "\\[(?=U\\+[0-9A-Fa-f]{4,6}\\])";
+const hiddenCharacter = new RegExp(
+  `(?!${emojiJoin}|${emojiStyle}|${scriptJoin}| )[${drawnAsNothing}]|${escapeOpening}`,
+  "u",
+);
 
 function isPlainText(text: string): boolean {
   return text.trim() === text && !hiddenCharacter.test(text);

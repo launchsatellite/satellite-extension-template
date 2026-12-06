@@ -31,6 +31,7 @@ describe("manifestSchema", () => {
 
   it.each([
     ["an empty description", { ...good, description: "" }],
+    ["a name with an emoji joiner", { ...good, name: "Work \u{1F469}\u200D\u{1F4BB}" }],
     ["a prerelease version", { ...good, version: "2.0.0-beta.1" }],
     ["every platform", { ...good, platforms: ["darwin", "win32", "linux"] }],
     ["a page in a folder", { ...good, views: [{ ...view, page: "views/list.html" }] }],
