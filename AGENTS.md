@@ -14,6 +14,7 @@ Rules for every agent building a Satellite extension from this starter. People f
 | Path | What |
 | --- | --- |
 | `satellite-extension.json` | the manifest Satellite reads before running anything |
+| `icon.png` | the extension's icon, a 256 pixel square PNG the build copies beside the manifest |
 | `index.html`, `src/` | the view, its page, its code and its styles |
 | `types/satellite.d.ts` | the view API, apiVersion 1 |
 | `dev/` | the browser mock of Satellite's runtime and stylesheet, used by `npm run dev` only |

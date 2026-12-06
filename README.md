@@ -14,6 +14,8 @@ npm ci
 
 Make it yours in `satellite-extension.json`. Give it an `id` as a lowercase dotted name you own, such as `acme.issues`, a `name`, a `description` and its views. Each view is `rail` for a tab in the rail or `tab` for a tab beside your sessions.
 
+Replace `icon.png` with your own, a square PNG of 256 by 256 pixels, at most 256 KiB, filling the whole square on a ground of its own, since Satellite rounds its corners and shows one image in light and dark. It is the extension's face in Settings and on launchsatellite.com. Keep it at the top beside the manifest, where the build copies it from. The one here is Satellite's default look, which an extension wears without an icon.
+
 ## Build in a browser
 
 ```sh
@@ -52,6 +54,10 @@ The release workflow refuses a tag that differs from the manifest, runs the chec
 ## Install from GitHub
 
 In Satellite open **Settings**, then **Extensions**, choose **Add from GitHub** and enter `owner/repo`, plus a tag when you want one other than the latest. Satellite downloads `extension.zip` through your own `gh`, refuses it unless this repository's own workflow attested it on that tag, then installs it pinned to its SHA-256. While Settings shows Extensions, Satellite checks for a newer release at most once an hour, shows it as **Update to** its version and installs it only when you press it. An update of an extension with a helper turns it off until you approve its command again.
+
+## Get listed
+
+Add the topic `satellite-extension` to your repository on GitHub, in **About** on its main page. The extensions page of launchsatellite.com lists every public repository with that topic that isn't a fork or archived, has a valid `satellite-extension.json` on its default branch and a latest release holding `extension.zip`, with its icon, name, description and stars. It refreshes about once an hour.
 
 ## Working with agents
 

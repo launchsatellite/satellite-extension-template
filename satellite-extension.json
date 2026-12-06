@@ -4,5 +4,6 @@
   "name": "Starter",
   "version": "0.1.1",
   "description": "Quick notes for the selected project, kept in Satellite beside your agents.",
+  "icon": "icon.png",
   "views": [{ "id": "main", "title": "Starter", "in": "rail", "page": "index.html" }]
 }
