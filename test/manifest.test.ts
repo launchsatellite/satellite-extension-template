@@ -12,6 +12,21 @@ describe("satellite-extension.json", () => {
     expect(result.error?.issues ?? []).toEqual([]);
   });
 
+  it("points at a square png icon Satellite takes", () => {
+    const { icon } = manifestSchema.parse(manifest);
+    if (icon === undefined) return;
+    const bytes = readFileSync(icon);
+    expect(bytes.byteLength).toBeLessThanOrEqual(limits.iconBytes);
+    expect(bytes.subarray(0, 8)).toEqual(
+      Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]),
+    );
+    expect(bytes.toString("latin1", 12, 16)).toBe("IHDR");
+    const side = bytes.readUInt32BE(16);
+    expect(bytes.readUInt32BE(20)).toBe(side);
+    expect(side).toBeGreaterThanOrEqual(64);
+    expect(side).toBeLessThanOrEqual(1024);
+  });
+
   it("points every view at a page the build ships", () => {
     const { views } = manifestSchema.parse(manifest);
     for (const view of views) expect(existsSync(view.page), view.page).toBe(true);
@@ -34,6 +49,7 @@ describe("manifestSchema", () => {
     ["a name with an emoji joiner", { ...good, name: "Work \u{1F469}\u200D\u{1F4BB}" }],
     ["a prerelease version", { ...good, version: "2.0.0-beta.1" }],
     ["every platform", { ...good, platforms: ["darwin", "win32", "linux"] }],
+    ["an icon", { ...good, icon: "icon.png" }],
     ["a page in a folder", { ...good, views: [{ ...view, page: "views/list.html" }] }],
     ["a helper", { ...good, helper: { command: "node", args: ["helper.js"] } }],
     [
@@ -68,6 +84,8 @@ describe("manifestSchema", () => {
     ["a page that is not html", { ...good, views: [{ ...view, page: "index.js" }] }],
     ["a page starting with a dot", { ...good, views: [{ ...view, page: ".hidden.html" }] }],
     ["a page in _satellite", { ...good, views: [{ ...view, page: "_satellite/view.html" }] }],
+    ["an svg icon", { ...good, icon: "icon.svg" }],
+    ["an icon that climbs out", { ...good, icon: "../icon.png" }],
     ["a helper without args", { ...good, helper: { command: "node" } }],
     ["a helper for no system", { ...good, helper: {} }],
     [
