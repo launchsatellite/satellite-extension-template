@@ -14,7 +14,7 @@
         <h1 class="sat-heading" id="project"></h1>
         <p class="sat-dim" id="count"></p>
       </header>
-      <form class="add" id="add" hidden>
+      <div class="add" id="add" role="group" aria-label="Add a note" hidden>
         <input
           class="sat-input"
           id="text"
@@ -24,8 +24,8 @@
           aria-label="Note"
           maxlength="500"
         />
-        <button class="sat-button sat-primary" type="submit">Add</button>
-      </form>
+        <button class="sat-button sat-primary" type="button" id="add-button">Add</button>
+      </div>
       <ul class="notes" id="notes" aria-label="Notes"></ul>
       <p class="sat-empty" id="empty" hidden></p>
       <p class="sat-dim" id="status" role="status"></p>

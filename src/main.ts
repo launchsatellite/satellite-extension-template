@@ -20,7 +20,8 @@ function element<T extends HTMLElement>(id: string, kind: new () => T): T {
 
 const projectName = element("project", HTMLHeadingElement);
 const count = element("count", HTMLParagraphElement);
-const form = element("add", HTMLFormElement);
+const form = element("add", HTMLDivElement);
+const addButton = element("add-button", HTMLButtonElement);
 const input = element("text", HTMLInputElement);
 const list = element("notes", HTMLUListElement);
 const empty = element("empty", HTMLParagraphElement);
@@ -122,12 +123,17 @@ async function save(next: Note[]): Promise<void> {
   }
 }
 
-form.addEventListener("submit", (event) => {
-  event.preventDefault();
+// Views run in a frame without allow-forms, so a form submit is blocked and the add is wired by hand.
+function add(): void {
   const next = addNote(notes, input.value, crypto.randomUUID());
   if (next === notes) return;
   input.value = "";
   void save(next);
+}
+
+addButton.addEventListener("click", add);
+input.addEventListener("keydown", (event) => {
+  if (event.key === "Enter" && !event.isComposing) add();
 });
 
 satellite.onContext((context) => {

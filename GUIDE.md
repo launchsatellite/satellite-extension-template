@@ -32,6 +32,7 @@ Satellite already stops a view from reaching the network or the machine, and tre
 - **Listen for changes.** `satellite.store.onChange` fires when a file changes outside the view. Reload there only while nothing typed is unsaved, so the person's next save wins.
 - **Flush on hide.** A view that saves after a pause returns that save's promise from `satellite.onHide`. Satellite calls it when the view hides, closes or reloads and when Satellite quits, and waits for it, up to one second, so the last words typed are kept. Name the project in that save, as the starter does with `{ project }`.
 - **Follow the project.** `satellite.onContext` fires when the selection changes. With no project selected a per-project call fails with `no-project`, so show a short sentence instead.
+- **No forms.** A view's frame has no `allow-forms`, so a `<form>` submit is blocked. Wire a button's click and Enter in the field yourself.
 - **Keep nothing elsewhere.** A view runs on an opaque origin, so it has no cookies, `localStorage`, IndexedDB or cache storage. The store is the one place a view keeps anything, and it is a folder the person can open.
 
 ## Small and quick
