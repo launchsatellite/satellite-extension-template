@@ -28,7 +28,8 @@ Satellite already stops a view from reaching the network or the machine, and tre
 - **`satellite.store`** keeps your extension's files, per project by default or shared with `{ shared: true }`. Names are plain file names ending in `.md`, `.json` or `.txt`, a file holds at most 1 MiB, and an extension at most 50 MiB and 1000 files.
 - **Per project first.** Data about the work belongs to its project, so it follows the project and goes to the Trash with it. Shared is for settings and things that truly span projects.
 - **Read defensively.** A file can be edited by hand or by an agent, so parse it, keep what is valid and drop the rest, as `parseNotes` does.
-- **Listen for changes.** `satellite.store.onChange` fires when a file changes outside the view. Reload there, and leave alone what the person is typing.
+- **Listen for changes.** `satellite.store.onChange` fires when a file changes outside the view. Reload there only while nothing typed is unsaved, so the person's next save wins.
+- **Flush on hide.** A view that saves after a pause returns that save's promise from `satellite.onHide`. Satellite waits for it, up to one second, before it removes the frame, so the last words typed are kept.
 - **Follow the project.** `satellite.onContext` fires when the selection changes. With no project selected a per-project call fails with `no-project`, so show a short sentence instead.
 - **Keep nothing elsewhere.** `localStorage` works on your origin, yet it is invisible to the person and lost on remove. The store is a folder they can open.
 
