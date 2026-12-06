@@ -20,7 +20,7 @@ Make it yours in `satellite-extension.json`. Give it an `id` as a lowercase dott
 npm run dev
 ```
 
-Vite serves the view with hot reload. In the browser a small mock stands in for Satellite's `/_satellite/view.js` and `/_satellite/theme.css`, with a made-up project, a store in `localStorage` and a bar at the bottom that switches light and dark and the project. It is an approximation, so the real look and behaviour are the ones Satellite gives the view.
+Vite serves the view with hot reload. In the browser a small mock stands in for Satellite's `/_satellite/view.js` and `/_satellite/theme.css`, with two made-up projects, a store in `localStorage` and a bar at the bottom left that switches light and dark and picks the project, or none. It is an approximation, so the real look and behaviour are the ones Satellite gives the view.
 
 ## Build
 
