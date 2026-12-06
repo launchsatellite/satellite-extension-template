@@ -36,7 +36,7 @@ npm run check     # format, typecheck, tests and build, as CI runs it
 - **Look native.** Colour from the tokens and the `.sat-` parts only, never a raw colour, and check light and dark.
 - **State lives in `satellite.store`**, per project unless it truly spans projects, read defensively.
 - **The manifest stays strict.** Only the fields the contract names, ids and paths as it states them. `npm test` checks it.
-- **A helper is the person's decision.** Add one only when they ask, explain the command they will approve, speak stdio only and keep tokens in the system keychain.
+- **A helper is the person's decision.** Add one only when they ask, explain the command they will approve, speak stdio only, open a loopback port only for an OAuth redirect while signing in, and keep tokens in the system keychain.
 - **Dependencies.** Latest stable versions checked with `npm view`, exact pins, and a runtime library only when it pays for its size.
 - **Tests only where they pay**, for parsing, the store's file shape and logic a quick run would miss. Prove the rest in a browser and in Satellite.
 
