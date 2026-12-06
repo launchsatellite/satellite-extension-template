@@ -29,6 +29,7 @@ const status = element("status", HTMLParagraphElement);
 let current: SatelliteContext = { project: null, workspace: null };
 let notes: Note[] = [];
 let loads = 0;
+let readable = false;
 
 function say(message: string): void {
   status.textContent = message;
@@ -67,6 +68,9 @@ function render(context: SatelliteContext): void {
   const project = context.project;
   projectName.textContent = project ? project.name : "Starter";
   form.hidden = project === null;
+  for (const control of form.querySelectorAll("input, button")) {
+    (control as HTMLInputElement | HTMLButtonElement).disabled = !readable;
+  }
   const focused = document.activeElement instanceof HTMLElement ? document.activeElement : null;
   const focusKey = focused && list.contains(focused) ? focused.dataset["focus"] : undefined;
   list.replaceChildren(...notes.map(noteRow));
@@ -84,7 +88,10 @@ function render(context: SatelliteContext): void {
 
 async function load(context: SatelliteContext): Promise<void> {
   const ticket = ++loads;
-  if (context.project?.id !== current.project?.id) notes = [];
+  if (context.project?.id !== current.project?.id) {
+    notes = [];
+    readable = false;
+  }
   current = context;
   render(context);
   if (context.project === null) return;
@@ -92,6 +99,7 @@ async function load(context: SatelliteContext): Promise<void> {
     const text = await satellite.store.read(notesFile);
     if (ticket !== loads) return;
     notes = parseNotes(text);
+    readable = true;
     say("");
   } catch (error) {
     if (ticket !== loads) return;
@@ -103,15 +111,13 @@ async function load(context: SatelliteContext): Promise<void> {
 async function save(next: Note[]): Promise<void> {
   const project = current.project;
   if (project === null) return;
-  const previous = notes;
   notes = next;
   render(current);
   try {
     await satellite.store.write(notesFile, serializeNotes(next), { project: project.id });
   } catch (error) {
     if (project.id !== current.project?.id) return;
-    notes = previous;
-    render(current);
+    await load(current);
     say(`Couldn't save. ${error instanceof Error ? error.message : ""}`.trim());
   }
 }
