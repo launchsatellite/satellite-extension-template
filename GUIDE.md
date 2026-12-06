@@ -31,7 +31,7 @@ Satellite already stops a view from reaching the network or the machine, and tre
 - **Listen for changes.** `satellite.store.onChange` fires when a file changes outside the view. Reload there only while nothing typed is unsaved, so the person's next save wins.
 - **Flush on hide.** A view that saves after a pause returns that save's promise from `satellite.onHide`. Satellite waits for it, up to one second, before it removes the frame, so the last words typed are kept.
 - **Follow the project.** `satellite.onContext` fires when the selection changes. With no project selected a per-project call fails with `no-project`, so show a short sentence instead.
-- **Keep nothing elsewhere.** `localStorage` works on your origin, yet it is invisible to the person and lost on remove. The store is a folder they can open.
+- **Keep nothing elsewhere.** A view runs on an opaque origin, so `localStorage`, IndexedDB and cookies throw. The store is the one place a view keeps anything, and it is a folder the person can open.
 
 ## Small and quick
 
