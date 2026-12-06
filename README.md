@@ -2,7 +2,7 @@
 
 The starter for Satellite extensions. It holds a working rail view in TypeScript, quick notes for the selected project kept in `satellite.store`, drawn with Satellite's own tokens and parts so it looks native in every theme. Fork the idea, keep the shape, ship your own view.
 
-An extension is a folder with `satellite-extension.json` and one or more pages. Satellite shows each page in a sandboxed frame on its own origin, with no network, and hands it the project, the theme and a small store. [EXTENSIONS.md](https://github.com/launchsatellite/satellite/blob/main/EXTENSIONS.md) is the full contract, and [GUIDE.md](GUIDE.md) is how to build one well.
+An extension is a folder with `satellite-extension.json` and one or more pages. Satellite serves the folder at the extension's own address, `extension://<id>/`, shows each page in a sandboxed frame with an opaque origin and no network, and hands it the project, the theme and a small store. [EXTENSIONS.md](https://github.com/launchsatellite/satellite/blob/main/EXTENSIONS.md) is the full contract, and [GUIDE.md](GUIDE.md) is how to build one well.
 
 ## Start
 
@@ -47,11 +47,11 @@ git tag v0.1.0
 git push origin v0.1.0
 ```
 
-The release workflow refuses a tag that differs from the manifest, runs the check, zips `dist/` as `extension.zip` with the manifest at its root, attests the archive with GitHub's build provenance and drafts a release with it. Read the draft and publish it. Turn on immutable releases in the repository's settings, so a published archive never changes.
+The release workflow refuses a tag that differs from the manifest, runs the check, zips `dist/` as `extension.zip` with the manifest at its root, attests the archive with GitHub's build provenance on a runner GitHub hosts and drafts a release with it. Satellite refuses an archive this workflow didn't attest on that tag, so a file attached by hand never installs. The archive holds regular files and folders only, at most 2000 entries, 20 MiB per file and 100 MiB in all. Read the draft and publish it. Turn on immutable releases in the repository's settings, so a published archive never changes.
 
 ## Install from GitHub
 
-In Satellite open **Settings**, then **Extensions**, choose **Add from GitHub** and enter `owner/repo`, plus a tag when you want one other than the latest. Satellite downloads `extension.zip` through `gh`, refuses it unless this repository's own workflow attested it on that tag, then installs it pinned to its SHA-256. A newer release shows as **Update to** its version and installs only when you press it.
+In Satellite open **Settings**, then **Extensions**, choose **Add from GitHub** and enter `owner/repo`, plus a tag when you want one other than the latest. Satellite downloads `extension.zip` through your own `gh`, refuses it unless this repository's own workflow attested it on that tag, then installs it pinned to its SHA-256. While Settings shows Extensions, Satellite checks for a newer release at most once an hour, shows it as **Update to** its version and installs it only when you press it. An update of an extension with a helper turns it off until you approve its command again.
 
 ## Working with agents
 
