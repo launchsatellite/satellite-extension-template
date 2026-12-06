@@ -1,0 +1,86 @@
+.view {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px;
+}
+
+.view-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+
+.view-header h1 {
+  margin: 0;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.view-header p {
+  margin: 0;
+  flex: none;
+}
+
+.add {
+  display: flex;
+  gap: 8px;
+}
+
+.add[hidden] {
+  display: none;
+}
+
+.add .sat-input {
+  flex: 1;
+  min-width: 0;
+}
+
+.notes {
+  display: flex;
+  flex-direction: column;
+  margin: 0 -8px;
+  padding: 0;
+  list-style: none;
+}
+
+.note {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.note-label {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  cursor: pointer;
+}
+
+.note-text {
+  overflow-wrap: anywhere;
+}
+
+.note-text.is-done {
+  color: var(--dim);
+  text-decoration: line-through;
+}
+
+.note .sat-button {
+  opacity: 0;
+}
+
+.note:hover .sat-button,
+.note .sat-button:focus-visible {
+  opacity: 1;
+}
+
+#status:empty {
+  display: none;
+}
