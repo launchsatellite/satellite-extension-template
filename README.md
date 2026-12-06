@@ -59,4 +59,4 @@ In Satellite open **Settings**, then **Extensions**, choose **Add from GitHub** 
 
 ## Licence
 
-The template itself is MIT, [LICENSE](LICENSE). An extension made from it is yours, so pick its own licence and replace `LICENSE` with it.
+The template itself is MIT, [LICENSE](LICENSE). An extension made from it is yours, so pick its own licence. Where your extension keeps parts of the starter, keep the starter's MIT copyright and permission notice with them, in the repository and in what you ship.

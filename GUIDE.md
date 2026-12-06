@@ -53,7 +53,7 @@ Satellite already stops a view from reaching the network or the machine, and tre
 A view can't reach the web or the machine. When an extension truly needs that, such as issues from a service or a simulator on the machine, it brings a helper, a program Satellite runs only after the person approves its exact command.
 
 - **Only when the view alone can't.** Copying text and opening a link already work through `satellite.copy`, within a few seconds of a press in the view, and `satellite.open`, which shows Satellite's link dialog. Agents act on services through MCP.
-- **Stdio only.** The helper speaks JSON lines on stdin and stdout, at most 1 MiB a line, and opens no port, so nothing else on the machine can reach it.
+- **Stdio only.** The helper speaks JSON lines on stdin and stdout, at most 1 MiB a line, and opens no port, so nothing else on the machine can reach it. The one exception is the short-lived loopback listener of an OAuth sign-in below, open only until its redirect arrives.
 - **No secrets in the view.** The helper holds tokens and calls the service, and sends the view only what it shows.
 - **Sign in safely.** Open the system browser for OAuth with PKCE and a loopback redirect the helper serves only for that one sign-in, or ask the person to run a login command in Satellite's Terminal tab. Keep the token in the system keychain, never in the store, a file or the environment. Satellite holds no credentials.
 - **Expect to be asked again.** Every update from GitHub turns an extension with a helper off until the person approves it again, since the code its command runs changed. An extension added from a folder asks again only when its command changes.
